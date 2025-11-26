@@ -1,0 +1,111 @@
+\documentclass[11pt]{article}
+
+% Layout and fonts
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+
+% tables and figures
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{siunitx}
+\usepackage{hyperref}
+\usepackage[style=authoryear,doi=false,isbn=false,url=false,eprint=false]{biblatex}
+\addbibresource{library.bib}
+
+% KU-inspired colors from the slides
+\definecolor{kudarkred}{HTML}{901A1E}
+\definecolor{kudarkgrey}{HTML}{3D3D3D}
+\hypersetup{colorlinks=true, linkcolor=kudarkred, urlcolor=kudarkred, citecolor=kudarkred}
+
+% Title page information
+\title{TITLE \\ SUBTITLE}
+\usepackage{authblk}
+\author[1]{AUTHOR 1}
+\author[2]{AUTHOR 1}
+\affil[1]{DEPARTMENT, UNIVERSITY}
+\affil[2]{DEPARTMENT, UNIVERSITY}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Abstract
+\end{abstract}
+
+\section{Introduction}
+
+Illustration of what a paper and associated files look like. A Figure~\ref{fig:ku-logo} reference, and paper citation \parencite{doe2020clarity}.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.35\linewidth]{ku_logo_uk_v.png}
+    \caption{Logo reused from the beamer slides for visual continuity.}
+    \label{fig:ku-logo}
+\end{figure}
+
+\section{Results}
+
+Table~\ref{tab:summary} shows a small illustrative comparison.
+
+\begin{table}[h]
+    \centering
+    \caption{Illustrative metrics aligned with the slide styling.}
+    \begin{tabular}{@{}llS[table-format=1.2]@{}}
+        \toprule
+        Scenario & Metric & {Value} \\
+        \midrule
+        Baseline & Accuracy & 0.82 \\
+        Variant  & Accuracy & 0.86 \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:summary}
+\end{table}
+
+\section{Conclusion}
+
+Conclusion
+
+% =========================
+% Bibliography
+% =========================
+
+\printbibliography
+
+% =========================
+% Appendix with lettered numbering
+% =========================
+\appendix
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\renewcommand{\thefigure}{\thesection.\arabic{figure}}
+\renewcommand{\thetable}{\thesection.\arabic{table}}
+
+\section{Supplementary tables and figures}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.4\linewidth]{ku_logo_uk_v.png}
+    \caption{Appendix figure inherits numbering as A.1, B.1, etc.}
+    \label{fig:appendix-figure}
+\end{figure}
+
+\begin{table}[h]
+    \centering
+    \caption{Appendix table numbering mirrors the section lettering.}
+    \begin{tabular}{@{}lll@{}}
+        \toprule
+        Group & Note & Detail \\
+        \midrule
+        A & Extra check & Secondary metric \\
+        B & Sensitivity & Alternate run \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:appendix-table}
+\end{table}
+
+\end{document}

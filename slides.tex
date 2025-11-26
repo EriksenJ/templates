@@ -1,0 +1,185 @@
+\documentclass[aspectratio=1610,10pt]{beamer}
+
+% === Theme ===
+\usetheme[numbering=fraction]{metropolis}
+
+% === KU Colors ===
+\definecolor{kudarkred}{HTML}{901A1E}
+\definecolor{kudarkgrey}{HTML}{3D3D3D}
+\definecolor{kudarkgrey}{HTML}{3D3D3D}
+\setbeamercolor{normal text}{fg=black!90}
+\setbeamercolor{alerted text}{fg=kudarkred}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{frametitle}{fg=white, bg=black!80}
+\setbeamercolor{title}{fg=kudarkred}
+\setbeamercolor{progress bar progress}{fg=kudarkred}
+
+% === References ===
+\usepackage[style=authoryear,doi=false,isbn=false,url=false,eprint=false,uniquename=false]{biblatex}
+\addbibresource{library.bib}
+\newcommand{\colcitep}[1]{ {\begin{scriptsize} \textcolor{black!40}{\parencite{#1}} \end{scriptsize}}}
+\newcommand{\colcitealt}[1]{\textcolor{black!e40}{\cite{#1}}}
+
+%%%% Tables and figures
+\usepackage{tabularray}
+\usepackage{siunitx}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{codehigh}
+\usepackage[normalem]{ulem}
+\UseTblrLibrary{booktabs}
+\UseTblrLibrary{siunitx}
+\newcommand{\tinytableTabularrayUnderline}[1]{\underline{#1}}
+\newcommand{\tinytableTabularrayStrikeout}[1]{\sout{#1}}
+\NewTableCommand{\tinytableDefineColor}[3]{\definecolor{#1}{#2}{#3}}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{caption}
+\usepackage{subcaption}
+
+% === Appendix settings ===
+\usepackage{appendixnumberbeamer}
+\newcommand{\backupbegin}{
+    \newcounter{framenumberbeforeappendix}
+    \setcounter{framenumberbeforeappendix}{\value{framenumber}}
+    \setbeamertemplate{footline}{
+        \hfill
+        \usebeamercolor[fg]{footline}\insertframenumber\hspace{2ex}\vspace{2em}
+    }
+}
+\newcommand{\backupend}{
+    \addtocounter{framenumber}{-\value{framenumberbeforeappendix}}
+}
+
+% === Title page ===
+\defbeamertemplate*{title page}{customized}[1][]
+{
+    \centering
+    \vspace{6em}
+    \usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par
+    \bigskip
+    \usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par
+    \bigskip
+    \bigskip
+    \usebeamerfont{author}\insertauthor\par
+    \bigskip
+    \usebeamerfont{institute}\insertinstitute\par
+    \bigskip
+    \bigskip
+    \usebeamerfont{date}\insertdate\par
+    \usebeamercolor[fg]{titlegraphic}\inserttitlegraphic
+    \vspace{4em}
+    \columnsbegin
+        \begin{column}{0.4\tw}
+            \vspace{-4em}
+            \hspace{-2em}
+            %% Insert LHS figure here if any is needed
+            %\begin{figure}
+            %    \includegraphics[width=0.4\tw]{sparnordfonden_logo.png}
+            %\end{figure}
+        \end{column}
+        \begin{column}{0.2\tw}
+        \end{column}
+        \begin{column}{0.2\tw}
+        \end{column}
+        \hfill
+        \begin{column}{0.3\tw}
+            \vspace{-4em}
+            \hspace{-2em}
+            \begin{figure}
+                \includegraphics[width=0.40\tw]{ku_logo_uk_v.png}
+            \end{figure}
+        \end{column}
+    \columnsend
+}
+
+% === New commands ===
+\newenvironment{wideitemize}{\begin{itemize}\addtolength{\itemsep}{0.1\baselineskip}}{\end{itemize}}
+\newcommand{\columnsbegin}{\begin{columns}}
+\newcommand{\columnsend}{\end{columns}}
+\newcommand{\tw}{\textwidth}
+\newcommand{\button}[2]{\hyperlink{#2}{\beamerbutton{#1}}}
+\setbeamercolor{button}{bg=black!20,fg=white}
+
+% === Title block (Option A: two-line title) ===
+\title{TITLE}
+\author{\large Author 1 \and Author 2}
+\institute{\normalsize INSTITUTE}
+\date{\large LOCATION, DATE}
+
+
+% Use transparent slides
+\setbeamercovered{transparent}
+
+% =========================
+% Begin document
+% =========================
+
+\begin{document}
+
+% =========================
+% Title page
+% =========================
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+% =========================
+% Slides
+% =========================
+
+\begin{frame}{Motivation}
+    \emph{Motivation}
+    \begin{itemize}
+        \item Background 1
+        \pause
+        \background 2
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{A figure}
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.65\linewidth]{ku_.png}
+        \caption*{Here's a figure with the KU logo}
+    \end{figure}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ---------- Clean final slide ----------
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{frame}{}
+    \centering
+    \large
+    \textbf{Thanks for listening!}
+
+    \bigskip
+    \bigskip
+    \vspace{2em}
+    Contact: \url{jesper.eriksen@econ.ku.dk}
+\end{frame}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ---------- Appendix & References ----------
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\appendix
+\backupbegin
+
+\begin{frame}[fragile,allowframebreaks]{References}
+    % If your preamble manages bibliography, adjust here as needed.
+    % For biblatex users this would typically be:
+    % \printbibliography[heading=none, keyword=...]
+    \printbibliography[heading=none]
+\end{frame}
+
+\backupend
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ---------- End document ----------
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\end{document}
